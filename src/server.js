@@ -59,7 +59,8 @@ function toPublicSpace(space) {
     longitude: space.longitude,
     category: space.category,
     categoryLabel: CATEGORIES[space.category] || 'אחר',
-    description: space.description
+    description: space.description,
+    openingSummary: openingRuleToHebrew(space.openingRule)
   };
 }
 

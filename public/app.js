@@ -66,11 +66,13 @@ function popupHtml(space) {
   const safeName = escapeHtml(space.name);
   const safeCategory = escapeHtml(space.categoryLabel || categoryMeta[space.category]?.label || 'אחר');
   const safeDescription = escapeHtml(space.description);
+  const safeOpeningSummary = escapeHtml(space.openingSummary || 'לא הוגדר');
 
   return `
     <div class="popup-card">
       <div class="popup-title">${safeName}</div>
       <div class="popup-meta">${safeCategory}</div>
+      <div class="popup-meta">${safeOpeningSummary}</div>
       <div class="popup-description">${safeDescription}</div>
     </div>
   `;
