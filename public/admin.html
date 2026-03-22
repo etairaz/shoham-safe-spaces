@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ניהול מרחבים מוגנים</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <header class="admin-header">
+        <h1>ניהול מרחבים מוגנים</h1>
+        <p>גישה למנהלים בלבד</p>
+      </header>
+
+      <section id="login-panel" class="admin-card">
+        <h2>כניסה</h2>
+        <form id="login-form" class="stack-form">
+          <label>
+            משתמש
+            <input name="user" autocomplete="username" required />
+          </label>
+          <label>
+            סיסמה
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="primary-btn" type="submit">התחבר</button>
+          <p id="login-error" class="error-line hidden">שם משתמש או סיסמה שגויים</p>
+        </form>
+      </section>
+
+      <section id="admin-panel" class="admin-grid hidden">
+        <article class="admin-card">
+          <div class="panel-head">
+            <h2 id="form-title">הוספת מקום</h2>
+            <button id="cancel-edit" class="ghost-btn hidden" type="button">ביטול עריכה</button>
+          </div>
+
+          <form id="space-form" class="stack-form">
+            <label>
+              שם המקום
+              <input name="name" required maxlength="80" />
+            </label>
+
+            <label>
+              קטגוריה
+              <select name="category" required>
+                <option value="public_building">מבנה ציבור</option>
+                <option value="private_business">עסק פרטי</option>
+                <option value="private_home">בית פרטי</option>
+                <option value="other">אחר</option>
+              </select>
+            </label>
+
+            <div class="coords-grid">
+              <label>
+                קו רוחב
+                <input name="latitude" type="number" step="0.000001" required />
+              </label>
+              <label>
+                קו אורך
+                <input name="longitude" type="number" step="0.000001" required />
+              </label>
+            </div>
+
+            <label>
+              תיאור קצר
+              <textarea name="description" rows="2" maxlength="180" required></textarea>
+            </label>
+
+            <fieldset class="rule-box">
+              <legend>כלל פתיחה</legend>
+              <label>
+                סוג כלל
+                <select id="rule-mode" name="ruleMode" required>
+                  <option value="always">פתוח 24/7</option>
+                  <option value="weekdays">ימים קבועים</option>
+                  <option value="hours">שעות קבועות בכל יום</option>
+                  <option value="weekdays_hours">ימים + שעות</option>
+                </select>
+              </label>
+
+              <div id="weekday-picker" class="weekday-picker hidden">
+                <label><input type="checkbox" value="0" />א׳</label>
+                <label><input type="checkbox" value="1" />ב׳</label>
+                <label><input type="checkbox" value="2" />ג׳</label>
+                <label><input type="checkbox" value="3" />ד׳</label>
+                <label><input type="checkbox" value="4" />ה׳</label>
+                <label><input type="checkbox" value="5" />ו׳</label>
+                <label><input type="checkbox" value="6" />ש׳</label>
+              </div>
+
+              <div id="hours-picker" class="hours-grid hidden">
+                <label>
+                  משעה
+                  <input id="start-time" type="time" value="08:00" />
+                </label>
+                <label>
+                  עד שעה
+                  <input id="end-time" type="time" value="20:00" />
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="primary-btn" type="submit">שמירה</button>
+            <p id="form-error" class="error-line hidden"></p>
+          </form>
+        </article>
+
+        <article class="admin-card">
+          <div class="panel-head">
+            <h2>כל המרחבים</h2>
+            <button id="reload-list" class="ghost-btn" type="button">רענון</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>שם</th>
+                  <th>קטגוריה</th>
+                  <th>פתיחה</th>
+                  <th>פעולות</th>
+                </tr>
+              </thead>
+              <tbody id="spaces-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

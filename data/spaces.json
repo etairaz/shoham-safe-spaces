@@ -1,0 +1,123 @@
+[
+  {
+    "id": "0f9e1bf0-f55f-4d91-96cf-aa24f3c19f30",
+    "name": "ספריית שהם",
+    "latitude": 31.9988,
+    "longitude": 34.9481,
+    "category": "public_building",
+    "description": "מרחב מוגן בקומת הקרקע, כניסה מהחזית.",
+    "openingRule": {
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "start": "08:00",
+      "end": "20:00"
+    },
+    "createdAt": "2026-03-22T10:00:00.000Z",
+    "updatedAt": "2026-03-22T10:00:00.000Z"
+  },
+  {
+    "id": "4e5b4a89-1f53-4b7b-883b-c66fca25f25a",
+    "name": "מתנ\"ס שהם",
+    "latitude": 31.9959,
+    "longitude": 34.9463,
+    "category": "public_building",
+    "description": "כניסה למרחב מוגן דרך אולם הספורט.",
+    "openingRule": {
+      "mode": "hours",
+      "start": "06:00",
+      "end": "23:00"
+    },
+    "createdAt": "2026-03-22T10:00:00.000Z",
+    "updatedAt": "2026-03-22T10:00:00.000Z"
+  },
+  {
+    "id": "c7053fc4-ebf5-4e60-840a-1f8a2b5ca9f7",
+    "name": "מרכול שכונתי מרכזי",
+    "latitude": 31.9999,
+    "longitude": 34.9429,
+    "category": "private_business",
+    "description": "המרחב המוגן נמצא ליד מחלקת הקופות.",
+    "openingRule": {
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "07:00",
+      "end": "22:30"
+    },
+    "createdAt": "2026-03-22T10:00:00.000Z",
+    "updatedAt": "2026-03-22T10:00:00.000Z"
+  },
+  {
+    "id": "89294d25-cbc9-4f9d-a8c2-ea3e14d871a7",
+    "name": "בית משפחת לוי",
+    "latitude": 31.9944,
+    "longitude": 34.9515,
+    "category": "private_home",
+    "description": "ממ\"ד פרטי זמין לשכנים בעת אזעקה.",
+    "openingRule": {
+      "mode": "always"
+    },
+    "createdAt": "2026-03-22T10:00:00.000Z",
+    "updatedAt": "2026-03-22T10:00:00.000Z"
+  },
+  {
+    "id": "3e3f6358-fba8-44ad-95cb-3c673ddd5471",
+    "name": "מרכז קהילתי גני אביב",
+    "latitude": 32.0021,
+    "longitude": 34.951,
+    "category": "other",
+    "description": "כניסה אחורית פתוחה בזמן פעילות המקום.",
+    "openingRule": {
+      "mode": "weekdays",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "createdAt": "2026-03-22T10:00:00.000Z",
+    "updatedAt": "2026-03-22T10:00:00.000Z"
+  },
+  {
+    "id": "94afb00d-ad9c-469d-93cf-3f1f07a680f6",
+    "name": "בית משפחת רז",
+    "latitude": 32.003291,
+    "longitude": 34.941879,
+    "category": "private_home",
+    "description": "מוזמנים לצלצל באינטרקום בזמן אזעקה\n32.0032911116634, 34.941879733400675",
+    "openingRule": {
+      "mode": "always"
+    },
+    "createdAt": "2026-03-22T12:20:09.609Z",
+    "updatedAt": "2026-03-22T12:20:27.942Z"
+  },
+  {
+    "id": "bfacf7e1-873a-4666-8673-79cc84693b87",
+    "name": "מקום שכמעט לא פתוח",
+    "latitude": 32.003973,
+    "longitude": 34.94351,
+    "category": "public_building",
+    "description": "מוזר שזה מופיע, פתוח רק מ8 עד 8 ורבע",
+    "openingRule": {
+      "mode": "hours",
+      "start": "08:00",
+      "end": "08:15"
+    },
+    "createdAt": "2026-03-22T12:21:52.056Z",
+    "updatedAt": "2026-03-22T12:21:52.056Z"
+  }
+]
