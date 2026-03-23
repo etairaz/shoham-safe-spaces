@@ -321,8 +321,13 @@ function resetPlannerSelection() {
   void loadSpaces({ showLoading: true });
 }
 
+function refreshToCurrentTime() {
+  previewSelection = null;
+  void loadSpaces({ showLoading: true });
+}
+
 locateBtn.addEventListener('click', locateUser);
-refreshBtn.addEventListener('click', () => loadSpaces({ showLoading: true }));
+refreshBtn.addEventListener('click', refreshToCurrentTime);
 updateLink.addEventListener('click', () => {
   syncPlannerInputsFromEvaluation();
   if (isPlannerOpen()) {
