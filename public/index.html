@@ -64,10 +64,17 @@
     </section>
 
     <section id="nearest-card" class="nearest-card hidden" aria-live="polite">
-      <p class="nearest-label">הקרוב ביותר אליך כרגע</p>
+      <p class="nearest-label" id="nearest-label">הקרוב ביותר אליך כרגע</p>
       <h2 id="nearest-name"></h2>
       <p id="nearest-meta"></p>
       <a id="nearest-nav" class="primary-btn full-width" target="_blank" rel="noreferrer">נווט למקום</a>
+      <div id="nearest-public-section" class="hidden">
+        <hr class="nearest-divider" />
+        <p class="nearest-label nearest-label--public">המרחב הציבורי הקרוב ביותר</p>
+        <h2 id="nearest-public-name"></h2>
+        <p id="nearest-public-meta"></p>
+        <a id="nearest-public-nav" class="primary-btn primary-btn--action full-width" target="_blank" rel="noreferrer">נווט למקום</a>
+      </div>
     </section>
   </main>
 

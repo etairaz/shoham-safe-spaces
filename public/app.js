@@ -27,6 +27,7 @@ let spacesCache = [];
 let markerById = new Map();
 let userLocation = null;
 let nearestSpaceId = null;
+let nearestPublicSpaceId = null;
 
 const locateBtn = document.getElementById('locate-btn');
 const refreshBtn = document.getElementById('refresh-btn');
@@ -41,9 +42,14 @@ const plannerApplyBtn = document.getElementById('planner-apply');
 const plannerNowBtn = document.getElementById('planner-now');
 
 const nearestCard = document.getElementById('nearest-card');
+const nearestLabel = document.getElementById('nearest-label');
 const nearestName = document.getElementById('nearest-name');
 const nearestMeta = document.getElementById('nearest-meta');
 const nearestNav = document.getElementById('nearest-nav');
+const nearestPublicSection = document.getElementById('nearest-public-section');
+const nearestPublicName = document.getElementById('nearest-public-name');
+const nearestPublicMeta = document.getElementById('nearest-public-meta');
+const nearestPublicNav = document.getElementById('nearest-public-nav');
 
 let previewSelection = null;
 let currentEvaluation = null;
@@ -159,7 +165,7 @@ function applyNearestHighlight() {
   markerById.forEach((marker, id) => {
     const space = spacesCache.find((entry) => entry.id === id);
     if (!space) return;
-    marker.setIcon(markerIcon(space.category, id === nearestSpaceId));
+    marker.setIcon(markerIcon(space.category, id === nearestSpaceId || id === nearestPublicSpaceId));
   });
 }
 
@@ -170,6 +176,7 @@ function updateNearestCard() {
   }
 
   let nearest = null;
+  let nearestPublic = null;
 
   spacesCache.forEach((space) => {
     const distance = haversineMeters(
@@ -182,6 +189,10 @@ function updateNearestCard() {
     if (!nearest || distance < nearest.distance) {
       nearest = { space, distance };
     }
+
+    if (space.category !== 'private_home' && (!nearestPublic || distance < nearestPublic.distance)) {
+      nearestPublic = { space, distance };
+    }
   });
 
   if (!nearest) {
@@ -189,12 +200,25 @@ function updateNearestCard() {
     return;
   }
 
+  const isPrivateHome = nearest.space.category === 'private_home';
+
   nearestSpaceId = nearest.space.id;
+  nearestPublicSpaceId = isPrivateHome && nearestPublic ? nearestPublic.space.id : null;
   applyNearestHighlight();
 
+  nearestLabel.textContent = isPrivateHome ? 'ממ״ד פרטי הקרוב אליך' : 'הקרוב ביותר אליך כרגע';
   nearestName.textContent = nearest.space.name;
   nearestMeta.textContent = `${nearest.space.categoryLabel} | ${formatDistance(nearest.distance)}`;
   nearestNav.href = `https://www.google.com/maps/dir/?api=1&destination=${nearest.space.latitude},${nearest.space.longitude}`;
+
+  if (isPrivateHome && nearestPublic) {
+    nearestPublicName.textContent = nearestPublic.space.name;
+    nearestPublicMeta.textContent = `${nearestPublic.space.categoryLabel} | ${formatDistance(nearestPublic.distance)}`;
+    nearestPublicNav.href = `https://www.google.com/maps/dir/?api=1&destination=${nearestPublic.space.latitude},${nearestPublic.space.longitude}`;
+    nearestPublicSection.classList.remove('hidden');
+  } else {
+    nearestPublicSection.classList.add('hidden');
+  }
 
   nearestCard.classList.remove('hidden');
 }

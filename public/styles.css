@@ -184,6 +184,20 @@ a.primary-btn {
   font-weight: 700;
 }
 
+.nearest-label--public {
+  color: var(--action);
+}
+
+.nearest-divider {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 4px 0;
+}
+
+.primary-btn--action {
+  background: linear-gradient(135deg, var(--action), var(--action-dark));
+}
+
 #nearest-meta {
   color: var(--muted);
   font-size: 0.95rem;
