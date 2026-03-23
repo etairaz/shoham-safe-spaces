@@ -54,8 +54,8 @@
   {
     "id": "a1c29347-24af-4d40-a1b0-bf55afba49aa",
     "name": "גן החבל (הגבורה)",
-    "latitude": 31.9940912,
-    "longitude": 34.9463162,
+    "latitude": 32.00387969952997,
+    "longitude": 34.94382939548598,
     "category": "migunit",
     "description": "בחנייה הגדולה",
     "openingRule": {
@@ -69,7 +69,7 @@
     "name": "פארק האגם",
     "latitude": 31.986497608835492,
     "longitude": 34.94459600950781,
-    "category": "public_building",
+    "category": "migunit",
     "description": "האתרוג, שכונת הדרים | ליד הפודטראק",
     "openingRule": {
       "mode": "always"
