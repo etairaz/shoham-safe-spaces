@@ -4,6 +4,7 @@ export const CATEGORIES = Object.freeze({
   public_building: 'מבנה ציבור',
   private_business: 'עסק פרטי',
   private_home: 'בית פרטי',
+  migunit: 'מיגונית',
   other: 'אחר'
 });
 

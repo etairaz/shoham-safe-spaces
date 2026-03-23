@@ -5,6 +5,7 @@ const categoryMeta = {
   public_building: { label: 'מבנה ציבור', emoji: '🏢' },
   private_business: { label: 'עסק פרטי', emoji: '🏬' },
   private_home: { label: 'בית פרטי', emoji: '🏠' },
+  migunit: { label: 'מיגונית', emoji: '🛡️' },
   other: { label: 'אחר', emoji: '📍' }
 };
 
