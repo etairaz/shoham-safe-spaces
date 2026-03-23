@@ -13,7 +13,7 @@ const publicDir = path.join(__dirname, '..', 'public');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'change-me';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'asdfasdf234234sdf';
 const TIME_ZONE = 'Asia/Jerusalem';
 
 function unauthorized(res) {
