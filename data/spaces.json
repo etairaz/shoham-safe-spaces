@@ -57,12 +57,12 @@
     "latitude": 32.00387969952997,
     "longitude": 34.94382939548598,
     "category": "migunit",
-    "description": "בחנייה הגדולה",
+    "description": "מיגונית בחניה הגדולה",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:40:03.265Z"
+    "updatedAt": "2026-03-23T17:43:46.083Z"
   },
   {
     "id": "09235fa9-f772-4241-bbdc-2a9c14850822",
@@ -70,12 +70,12 @@
     "latitude": 31.986497608835492,
     "longitude": 34.94459600950781,
     "category": "migunit",
-    "description": "האתרוג, שכונת הדרים | ליד הפודטראק",
+    "description": "האתרוג, שכונת הדרים | מיגונית ליד הפודטראק",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:46:52.727Z"
+    "updatedAt": "2026-03-23T17:43:27.655Z"
   },
   {
     "id": "dfc3b540-16f3-4dad-9903-6c3de9a44c67",
@@ -172,9 +172,9 @@
   },
   {
     "id": "2b9eacd5-6029-4e00-84c8-9ae881b23743",
-    "name": "בי\"ס יהלום",
-    "latitude": 31.9940912,
-    "longitude": 34.9463162,
+    "name": "חטיבת יהלום",
+    "latitude": 32.004864946809334,
+    "longitude": 34.94973533177334,
     "category": "public_building",
     "description": "רח' הקשת, שכונת סחלבים",
     "openingRule": {
@@ -183,7 +183,7 @@
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T17:45:38.759Z"
   },
   {
     "id": "c767b70b-a1a8-4cd9-b5dd-aa83fa6be77d",
@@ -432,5 +432,28 @@
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-23T14:29:51.860Z"
+  },
+  {
+    "id": "40c30707-5010-44a9-8e4b-e0eea5769b26",
+    "name": "משפחת רז",
+    "latitude": 32.00335126189262,
+    "longitude": 34.94176774978996,
+    "category": "private_home",
+    "description": "עדולם 14, שכונה ג\nאפשר לצלצל באינטרקום בזמן אזעקה",
+    "openingRule": {
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "10:00",
+      "end": "21:00"
+    },
+    "createdAt": "2026-03-23T15:56:04.528Z",
+    "updatedAt": "2026-03-23T15:56:04.528Z"
   }
 ]
