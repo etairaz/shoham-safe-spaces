@@ -115,14 +115,27 @@ a.primary-btn {
   border: 1px solid #c8d3df;
 }
 
-.status-line {
+.status-row {
   margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.status-line {
+  margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
 }
 
+.status-separator {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
 .status-link {
-  margin-top: 4px;
+  margin: 0;
   border: 0;
   background: transparent;
   padding: 0;
