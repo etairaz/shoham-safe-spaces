@@ -31,23 +31,82 @@ let nearestSpaceId = null;
 const locateBtn = document.getElementById('locate-btn');
 const refreshBtn = document.getElementById('refresh-btn');
 const statusLine = document.getElementById('status-line');
+const updateLink = document.getElementById('update-link');
+
+const plannerPopover = document.getElementById('planner-popover');
+const plannerCloseBtn = document.getElementById('planner-close');
+const plannerWeekdayInput = document.getElementById('planner-weekday');
+const plannerTimeInput = document.getElementById('planner-time');
+const plannerApplyBtn = document.getElementById('planner-apply');
+const plannerNowBtn = document.getElementById('planner-now');
 
 const nearestCard = document.getElementById('nearest-card');
 const nearestName = document.getElementById('nearest-name');
 const nearestMeta = document.getElementById('nearest-meta');
 const nearestNav = document.getElementById('nearest-nav');
 
+let previewSelection = null;
+let currentEvaluation = null;
+
 function setStatus(message) {
   statusLine.textContent = message;
 }
 
 function escapeHtml(value) {
-  return value
+  return String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function openPlanner() {
+  plannerPopover.classList.remove('hidden');
+}
+
+function closePlanner() {
+  plannerPopover.classList.add('hidden');
+}
+
+function isPlannerOpen() {
+  return !plannerPopover.classList.contains('hidden');
+}
+
+function syncPlannerInputsFromEvaluation() {
+  if (!currentEvaluation) return;
+  plannerWeekdayInput.value = String(currentEvaluation.weekday);
+  plannerTimeInput.value = currentEvaluation.time;
+}
+
+function buildPublicSpacesUrl() {
+  if (!previewSelection) return '/api/public/spaces';
+
+  const query = new URLSearchParams({
+    weekday: String(previewSelection.weekday),
+    time: previewSelection.time
+  });
+
+  return `/api/public/spaces?${query.toString()}`;
+}
+
+function formatEvaluationLabel(evaluation, generatedAt, timeZone) {
+  if (evaluation?.weekdayLabel && evaluation?.time) {
+    return `מעודכן ל${evaluation.weekdayLabel} ${evaluation.time}`;
+  }
+
+  const date = new Date(generatedAt);
+  const weekday = date.toLocaleDateString('he-IL', {
+    weekday: 'long',
+    timeZone
+  });
+  const time = date.toLocaleTimeString('he-IL', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone
+  });
+
+  return `מעודכן ל${weekday} ${time}`;
 }
 
 function markerIcon(category, isNearest = false) {
@@ -164,7 +223,7 @@ async function loadSpaces({ showLoading = true } = {}) {
   }
 
   try {
-    const response = await fetch('/api/public/spaces', {
+    const response = await fetch(buildPublicSpacesUrl(), {
       cache: 'no-store'
     });
 
@@ -173,22 +232,20 @@ async function loadSpaces({ showLoading = true } = {}) {
     }
 
     const payload = await response.json();
+    currentEvaluation = payload.evaluation ?? null;
     spacesCache = payload.spaces ?? [];
 
     renderSpaces(spacesCache);
     updateNearestCard();
+    syncPlannerInputsFromEvaluation();
 
-    const updateTime = new Date(payload.generatedAt);
-    const formattedTime = updateTime.toLocaleTimeString('he-IL', {
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-
-    setStatus(`נמצאו ${spacesCache.length} מרחבים פתוחים | עודכן ב-${formattedTime}`);
+    updateLink.textContent = formatEvaluationLabel(payload.evaluation, payload.generatedAt, payload.timeZone);
+    setStatus(`נמצאו ${spacesCache.length} מרחבים פתוחים`);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error(error);
     setStatus('לא ניתן לטעון נתונים כרגע. נסו לרענן.');
+    updateLink.textContent = 'מעודכן ל...';
   }
 }
 
@@ -244,8 +301,54 @@ function locateUser() {
   );
 }
 
+function applyPlannerSelection() {
+  const weekday = Number(plannerWeekdayInput.value);
+  const time = plannerTimeInput.value;
+
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6 || !/^\d{2}:\d{2}$/.test(time)) {
+    setStatus('יש לבחור יום ושעה תקינים');
+    return;
+  }
+
+  previewSelection = { weekday, time };
+  closePlanner();
+  void loadSpaces({ showLoading: true });
+}
+
+function resetPlannerSelection() {
+  previewSelection = null;
+  closePlanner();
+  void loadSpaces({ showLoading: true });
+}
+
 locateBtn.addEventListener('click', locateUser);
 refreshBtn.addEventListener('click', () => loadSpaces({ showLoading: true }));
+updateLink.addEventListener('click', () => {
+  syncPlannerInputsFromEvaluation();
+  if (isPlannerOpen()) {
+    closePlanner();
+  } else {
+    openPlanner();
+  }
+});
+
+plannerCloseBtn.addEventListener('click', closePlanner);
+plannerApplyBtn.addEventListener('click', applyPlannerSelection);
+plannerNowBtn.addEventListener('click', resetPlannerSelection);
+
+document.addEventListener('click', (event) => {
+  if (!isPlannerOpen()) return;
+  const target = event.target;
+  if (!(target instanceof Node)) return;
+  if (plannerPopover.contains(target) || updateLink.contains(target)) return;
+  closePlanner();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closePlanner();
+  }
+});
 
 loadSpaces({ showLoading: true });
 setInterval(() => loadSpaces({ showLoading: false }), 60_000);

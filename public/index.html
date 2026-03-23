@@ -33,7 +33,35 @@
           <button id="refresh-btn" class="ghost-btn" type="button">רענון</button>
         </div>
         <p id="status-line" class="status-line">טוען נתונים...</p>
+        <button id="update-link" class="status-link" type="button">מעודכן ל...</button>
       </header>
+
+      <section id="planner-popover" class="planner-popover hidden" aria-live="polite">
+        <div class="planner-header">
+          <h2>בחירת יום ושעה</h2>
+          <button id="planner-close" class="ghost-btn planner-close" type="button">סגירה</button>
+        </div>
+        <label>
+          יום בשבוע
+          <select id="planner-weekday">
+            <option value="0">יום ראשון</option>
+            <option value="1">יום שני</option>
+            <option value="2">יום שלישי</option>
+            <option value="3">יום רביעי</option>
+            <option value="4">יום חמישי</option>
+            <option value="5">יום שישי</option>
+            <option value="6">שבת</option>
+          </select>
+        </label>
+        <label>
+          שעה
+          <input id="planner-time" type="time" />
+        </label>
+        <div class="planner-actions">
+          <button id="planner-apply" class="primary-btn" type="button">הצג לפי בחירה</button>
+          <button id="planner-now" class="ghost-btn" type="button">חזרה לעכשיו</button>
+        </div>
+      </section>
 
       <section class="map-wrap">
         <div id="map" role="application" aria-label="מפת מרחבים מוגנים"></div>

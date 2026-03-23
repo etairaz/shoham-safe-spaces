@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import express from 'express';
 
-import { isOpenNow, openingRuleToHebrew } from './lib/openingRules.js';
+import { isOpenForLocalParts, isOpenNow, openingRuleToHebrew } from './lib/openingRules.js';
 import { createSpace, listSpaces, removeSpace, updateSpace } from './lib/store.js';
 import { CATEGORIES, validateSpacePayload } from './lib/validation.js';
 
@@ -15,6 +15,74 @@ const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'asdfasdf234234sdf';
 const TIME_ZONE = 'Asia/Jerusalem';
+const WEEKDAY_SHORT_TO_INDEX = Object.freeze({
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6
+});
+
+const WEEKDAY_LABELS_HE_FULL = Object.freeze({
+  0: 'יום ראשון',
+  1: 'יום שני',
+  2: 'יום שלישי',
+  3: 'יום רביעי',
+  4: 'יום חמישי',
+  5: 'יום שישי',
+  6: 'שבת'
+});
+
+function parseTimeToMinutes(value) {
+  if (typeof value !== 'string') return null;
+  const match = value.match(/^(\d{2}):(\d{2})$/);
+  if (!match) return null;
+
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (!Number.isInteger(hours) || !Number.isInteger(minutes)) return null;
+  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
+
+  return hours * 60 + minutes;
+}
+
+function parseWeekday(value) {
+  const weekday = Number(value);
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return null;
+  return weekday;
+}
+
+function minutesToTimeString(totalMinutes) {
+  const hours = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+  const minutes = String(totalMinutes % 60).padStart(2, '0');
+  return `${hours}:${minutes}`;
+}
+
+function getLocalTimeParts(date = new Date(), timeZone = TIME_ZONE) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+
+  const weekdayShort = parts.find((part) => part.type === 'weekday')?.value;
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value);
+  const minute = Number(parts.find((part) => part.type === 'minute')?.value);
+
+  const weekday = WEEKDAY_SHORT_TO_INDEX[weekdayShort];
+  if (weekday === undefined || Number.isNaN(hour) || Number.isNaN(minute)) {
+    throw new Error('Failed to compute server-local time parts for public evaluation');
+  }
+
+  return {
+    weekday,
+    minutes: hour * 60 + minute
+  };
+}
 
 function unauthorized(res) {
   res.set('WWW-Authenticate', 'Basic realm="Shoham Safe Spaces Admin"');
@@ -82,14 +150,43 @@ app.get('/api/public/spaces', async (req, res, next) => {
   try {
     const now = new Date();
     const spaces = await listSpaces();
+    const hasPreview = req.query.weekday !== undefined || req.query.time !== undefined;
+    let evaluationWeekday;
+    let evaluationMinutes;
+    let evaluationMode = 'now';
+
+    if (hasPreview) {
+      const parsedWeekday = parseWeekday(req.query.weekday);
+      const parsedMinutes = parseTimeToMinutes(req.query.time);
+
+      if (parsedWeekday === null || parsedMinutes === null) {
+        return res.status(400).json({
+          error: 'בחירת יום/שעה לא תקינה. weekday בין 0-6 ו-time בפורמט HH:MM'
+        });
+      }
+
+      evaluationWeekday = parsedWeekday;
+      evaluationMinutes = parsedMinutes;
+      evaluationMode = 'preview';
+    } else {
+      const localParts = getLocalTimeParts(now, TIME_ZONE);
+      evaluationWeekday = localParts.weekday;
+      evaluationMinutes = localParts.minutes;
+    }
 
     const openSpaces = spaces
-      .filter((space) => isOpenNow(space.openingRule, now, TIME_ZONE))
+      .filter((space) => isOpenForLocalParts(space.openingRule, evaluationWeekday, evaluationMinutes))
       .map(toPublicSpace);
 
     res.json({
       generatedAt: now.toISOString(),
       timeZone: TIME_ZONE,
+      evaluation: {
+        mode: evaluationMode,
+        weekday: evaluationWeekday,
+        weekdayLabel: WEEKDAY_LABELS_HE_FULL[evaluationWeekday],
+        time: minutesToTimeString(evaluationMinutes)
+      },
       count: openSpaces.length,
       spaces: openSpaces
     });

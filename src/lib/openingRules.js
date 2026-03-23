@@ -81,11 +81,12 @@ function normalizeWeekdays(weekdays) {
   return [...new Set(weekdays.filter((value) => Number.isInteger(value) && value >= 0 && value <= 6))];
 }
 
-export function isOpenNow(rule, date = new Date(), timeZone = 'Asia/Jerusalem') {
+export function isOpenForLocalParts(rule, weekday, minutes) {
   if (!rule || typeof rule !== 'object') return false;
+  if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return false;
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes > 1439) return false;
 
   const mode = rule.mode;
-  const { weekday, minutes } = getLocalTimeParts(date, timeZone);
 
   if (mode === RULE_MODES.ALWAYS) {
     return true;
@@ -127,6 +128,11 @@ export function isOpenNow(rule, date = new Date(), timeZone = 'Asia/Jerusalem') 
   }
 
   return false;
+}
+
+export function isOpenNow(rule, date = new Date(), timeZone = 'Asia/Jerusalem') {
+  const { weekday, minutes } = getLocalTimeParts(date, timeZone);
+  return isOpenForLocalParts(rule, weekday, minutes);
 }
 
 export function openingRuleToHebrew(rule) {

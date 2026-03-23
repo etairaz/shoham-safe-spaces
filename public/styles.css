@@ -121,6 +121,24 @@ a.primary-btn {
   font-size: 0.9rem;
 }
 
+.status-link {
+  margin-top: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--action-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: right;
+}
+
+.status-link:hover {
+  color: var(--action);
+}
+
 .map-wrap {
   position: relative;
   flex: 1;
@@ -164,6 +182,48 @@ a.primary-btn {
 
 .hidden {
   display: none !important;
+}
+
+.planner-popover {
+  position: fixed;
+  top: 92px;
+  inset-inline: 10px;
+  z-index: 1100;
+  background: var(--panel);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.planner-popover label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.planner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.planner-header h2 {
+  font-size: 1.04rem;
+}
+
+.planner-close {
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+
+.planner-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .category-marker {
