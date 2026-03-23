@@ -53,29 +53,29 @@
   },
   {
     "id": "a1c29347-24af-4d40-a1b0-bf55afba49aa",
-    "name": "גן הגבורה",
+    "name": "גן החבל (הגבורה)",
     "latitude": 31.9940912,
     "longitude": 34.9463162,
-    "category": "public_building",
-    "description": "רח' החבל, שכונת גבעולים | בחנייה",
+    "category": "migunit",
+    "description": "בחנייה הגדולה",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T14:40:03.265Z"
   },
   {
     "id": "09235fa9-f772-4241-bbdc-2a9c14850822",
     "name": "פארק האגם",
-    "latitude": 31.9868166,
-    "longitude": 34.9439719,
+    "latitude": 31.986497608835492,
+    "longitude": 34.94459600950781,
     "category": "public_building",
     "description": "האתרוג, שכונת הדרים | ליד הפודטראק",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T14:46:52.727Z"
   },
   {
     "id": "dfc3b540-16f3-4dad-9903-6c3de9a44c67",
@@ -202,18 +202,18 @@
   },
   {
     "id": "020f40b7-6e5f-482e-9648-a0d8d64a5bb8",
-    "name": "בי\"ס קשת",
-    "latitude": 31.9940912,
-    "longitude": 34.9463162,
+    "name": "בי\"ס קשת (אבן חן)",
+    "latitude": 32.00200985179012,
+    "longitude": 34.943589987717154,
     "category": "public_building",
-    "description": "שכונת גבעולים",
+    "description": "רח׳ תפן, שכונת גבעולים",
     "openingRule": {
       "mode": "hours",
       "start": "08:00",
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T14:44:50.023Z"
   },
   {
     "id": "6d6e2989-5976-40e5-869a-98b43f2a5957",
@@ -298,12 +298,20 @@
     "category": "private_business",
     "description": "תרשיש 1, שכונת אלונים | חנייה תת קרקעית - בשעות הפתיחה של הסניף",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "start": "08:00",
-      "end": "17:00"
+      "end": "19:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T14:41:03.593Z"
   },
   {
     "id": "f4f9937d-bffc-46aa-b47a-1201323ba0c2",
@@ -352,7 +360,7 @@
   },
   {
     "id": "d91316ee-5a10-4255-8f61-6879c48303f5",
-    "name": "אגף שירותים חב'",
+    "name": "אגף שירותים חברתיים",
     "latitude": 31.9948958,
     "longitude": 34.9449741,
     "category": "public_building",
@@ -363,7 +371,7 @@
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T14:40:29.452Z"
   },
   {
     "id": "19d9f4ea-9ff6-4d00-a26d-cc1948a42ecb",
