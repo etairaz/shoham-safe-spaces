@@ -2,15 +2,15 @@
   {
     "id": "f590bd2b-fea7-4ac6-bcbf-6f252a29e7bd",
     "name": "מול שוהם",
-    "latitude": 32.0014894,
-    "longitude": 34.9451652,
+    "latitude": 32.00546390542856,
+    "longitude": 34.946704165137824,
     "category": "private_business",
-    "description": "עמק איילון 61, שכונת טללים | ליד מאפיית אריאל",
+    "description": "עמק איילון 161, שכונת טללים | ליד מאפיית אריאל",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T18:43:36.323Z"
   },
   {
     "id": "b38683e1-9983-4a4b-b3a5-e96c83afef28",
@@ -28,15 +28,15 @@
   {
     "id": "88dfee3d-6187-447d-aa34-1cde29d4c61c",
     "name": "המרכז המסחרי",
-    "latitude": 32.0000889,
-    "longitude": 34.9461754,
+    "latitude": 31.999283,
+    "longitude": 34.947134,
     "category": "private_business",
-    "description": "עמק איילון 32 | בקומת המסחר בלבד",
+    "description": "עמק איילון 30 | בקומת המסחר בלבד\nאשטרום",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:14:24.408Z"
   },
   {
     "id": "d8943a35-950b-4234-816c-009af4f97e68",
@@ -67,67 +67,67 @@
   {
     "id": "09235fa9-f772-4241-bbdc-2a9c14850822",
     "name": "פארק האגם",
-    "latitude": 31.986497608835492,
-    "longitude": 34.94459600950781,
+    "latitude": 31.986540396592844,
+    "longitude": 34.94301348205469,
     "category": "migunit",
-    "description": "האתרוג, שכונת הדרים | מיגונית ליד הפודטראק",
+    "description": "האתרוג, שכונת הדרים",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T17:43:27.655Z"
+    "updatedAt": "2026-03-23T18:42:11.184Z"
   },
   {
     "id": "dfc3b540-16f3-4dad-9903-6c3de9a44c67",
     "name": "מתחם הביטחון",
-    "latitude": 31.9870353,
-    "longitude": 34.9368923,
+    "latitude": 31.98613,
+    "longitude": 34.932817,
     "category": "public_building",
-    "description": "עמית 1, מע\"ר דרומי | ליד השירותים",
+    "description": "עמית 12, אזור תעשיה דרומי | ליד השירותים",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:25:07.624Z"
   },
   {
     "id": "421263b6-abc6-4810-83ab-af699b5eb324",
     "name": "שבט עמית",
-    "latitude": 31.993546,
-    "longitude": 34.945053,
+    "latitude": 31.993655,
+    "longitude": 34.94531,
     "category": "public_building",
     "description": "תרשיש 1, שכונת אלונים | ליד השירותים",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:23:56.596Z"
   },
   {
     "id": "b7da52d3-615b-4e0d-ac15-b3011dc2d204",
     "name": "שבט ראם",
-    "latitude": 32.0012111,
-    "longitude": 34.9441813,
+    "latitude": 32.000893,
+    "longitude": 34.944398,
     "category": "public_building",
     "description": "רח' תפן, שכונת ברושים | במורד המדרגות, ממ\"ד קטן",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T18:59:56.268Z"
   },
   {
     "id": "31e3ee15-e888-4010-b459-b3b5dfdb9860",
     "name": "בני עקיבא",
-    "latitude": 31.9978542,
-    "longitude": 34.9483933,
+    "latitude": 31.997176,
+    "longitude": 34.94729,
     "category": "public_building",
     "description": "חרמון 4, שכונת ורדים | באולם",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:05:27.464Z"
   },
   {
     "id": "6694764d-ff6c-4f04-8579-fb84939dda86",
@@ -135,31 +135,31 @@
     "latitude": 31.9861096,
     "longitude": 34.9370542,
     "category": "private_business",
-    "description": "רח' עמית, מע\"ר דרומי",
+    "description": "רח' עמית 5, אזור תעשיה דרומי",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T18:44:11.199Z"
   },
   {
     "id": "103c8d6a-fc20-4d9b-9d48-60ad552231a1",
     "name": "מתחם טרייסטמן",
-    "latitude": 31.9870353,
-    "longitude": 34.9368923,
+    "latitude": 31.985839727908168,
+    "longitude": 34.93563727430757,
     "category": "private_business",
     "description": "רח' עמית 6, מע\"ר דרומי | 3 ממ\"קים בכל קומה",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T18:46:30.810Z"
   },
   {
     "id": "3f57c51a-56b9-4f08-9e08-26d6fd2d37c0",
     "name": "בי\"ס שלהבת",
-    "latitude": 31.9940912,
-    "longitude": 34.9463162,
+    "latitude": 32.007548,
+    "longitude": 34.950138,
     "category": "public_building",
     "description": "רח' תירוש, שכונת כרמים",
     "openingRule": {
@@ -168,7 +168,7 @@
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:06:47.320Z"
   },
   {
     "id": "2b9eacd5-6029-4e00-84c8-9ae881b23743",
@@ -218,8 +218,8 @@
   {
     "id": "6d6e2989-5976-40e5-869a-98b43f2a5957",
     "name": "בי\"ס צוקים",
-    "latitude": 31.9998719,
-    "longitude": 34.9456188,
+    "latitude": 32.000684,
+    "longitude": 34.945879,
     "category": "public_building",
     "description": "עמק איילון 47",
     "openingRule": {
@@ -228,13 +228,13 @@
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T18:58:59.106Z"
   },
   {
     "id": "227ee36c-2ff3-413f-9ae8-d7ad8ffc12d9",
     "name": "בי\"ס תיכון שוהם",
-    "latitude": 31.9992283,
-    "longitude": 34.944559,
+    "latitude": 31.99991,
+    "longitude": 34.944838,
     "category": "public_building",
     "description": "החושן 2, שכונת אלונים",
     "openingRule": {
@@ -243,7 +243,7 @@
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-23T19:22:08.703Z"
   },
   {
     "id": "8f77eff4-d999-4163-b65f-1546ce9d465e",
