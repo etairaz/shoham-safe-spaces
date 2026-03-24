@@ -152,6 +152,31 @@ a.primary-btn {
   color: var(--action);
 }
 
+.toggle-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  user-select: none;
+}
+
+.toggle-checkbox {
+  margin: 0;
+  accent-color: var(--action-dark);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
 .contact-link {
   align-self: center;
   margin-top: auto;
