@@ -93,8 +93,8 @@
   {
     "id": "421263b6-abc6-4810-83ab-af699b5eb324",
     "name": "שבט עמית",
-    "latitude": 31.9938747,
-    "longitude": 34.9458434,
+    "latitude": 31.993546, 
+    "longitude": 34.945053,
     "category": "public_building",
     "description": "תרשיש 1, שכונת אלונים | ליד השירותים",
     "openingRule": {
