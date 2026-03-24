@@ -27,6 +27,7 @@ let spacesCache = [];
 let markerById = new Map();
 let userLocation = null;
 let nearestSpaceId = null;
+let showPrivateHomes = false;
 
 const locateBtn = document.getElementById('locate-btn');
 const refreshBtn = document.getElementById('refresh-btn');
@@ -44,6 +45,8 @@ const nearestCard = document.getElementById('nearest-card');
 const nearestName = document.getElementById('nearest-name');
 const nearestMeta = document.getElementById('nearest-meta');
 const nearestNav = document.getElementById('nearest-nav');
+const privateHomesToggle = document.getElementById('private-homes-toggle');
+const privateHomesToggleLabel = document.getElementById('private-homes-toggle-label');
 
 let previewSelection = null;
 let currentEvaluation = null;
@@ -155,6 +158,11 @@ function formatDistance(distanceMeters) {
   return `${(distanceMeters / 1000).toFixed(2)} ק"מ`;
 }
 
+function getVisibleSpaces() {
+  if (showPrivateHomes) return spacesCache;
+  return spacesCache.filter((s) => s.category !== 'private_home');
+}
+
 function applyNearestHighlight() {
   markerById.forEach((marker, id) => {
     const space = spacesCache.find((entry) => entry.id === id);
@@ -171,7 +179,7 @@ function updateNearestCard() {
 
   let nearest = null;
 
-  spacesCache.forEach((space) => {
+  getVisibleSpaces().forEach((space) => {
     const distance = haversineMeters(
       userLocation.latitude,
       userLocation.longitude,
@@ -235,7 +243,7 @@ async function loadSpaces({ showLoading = true } = {}) {
     currentEvaluation = payload.evaluation ?? null;
     spacesCache = payload.spaces ?? [];
 
-    renderSpaces(spacesCache);
+    renderSpaces(getVisibleSpaces());
     updateNearestCard();
     syncPlannerInputsFromEvaluation();
 
@@ -325,6 +333,13 @@ function refreshToCurrentTime() {
   previewSelection = null;
   void loadSpaces({ showLoading: true });
 }
+
+privateHomesToggle.addEventListener('change', () => {
+  showPrivateHomes = privateHomesToggle.checked;
+  privateHomesToggleLabel.textContent = showPrivateHomes ? 'הסתר בתים פרטיים' : 'הצג בתים פרטיים';
+  renderSpaces(getVisibleSpaces());
+  updateNearestCard();
+});
 
 locateBtn.addEventListener('click', locateUser);
 refreshBtn.addEventListener('click', refreshToCurrentTime);
