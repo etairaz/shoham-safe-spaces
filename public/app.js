@@ -46,10 +46,14 @@ const nearestName = document.getElementById('nearest-name');
 const nearestMeta = document.getElementById('nearest-meta');
 const nearestNav = document.getElementById('nearest-nav');
 const privateHomesToggle = document.getElementById('private-homes-toggle');
-const privateHomesToggleLabel = document.getElementById('private-homes-toggle-label');
 
 let previewSelection = null;
 let currentEvaluation = null;
+
+function syncPrivateHomesToggle() {
+  privateHomesToggle.setAttribute('aria-pressed', String(showPrivateHomes));
+  privateHomesToggle.textContent = showPrivateHomes ? 'הסתר בתים\nפרטיים' : 'הצג בתים\nפרטיים';
+}
 
 function setStatus(message) {
   statusLine.textContent = message;
@@ -334,9 +338,9 @@ function refreshToCurrentTime() {
   void loadSpaces({ showLoading: true });
 }
 
-privateHomesToggle.addEventListener('change', () => {
-  showPrivateHomes = privateHomesToggle.checked;
-  privateHomesToggleLabel.textContent = showPrivateHomes ? 'הסתר בתים פרטיים' : 'הצג בתים פרטיים';
+privateHomesToggle.addEventListener('click', () => {
+  showPrivateHomes = !showPrivateHomes;
+  syncPrivateHomesToggle();
   renderSpaces(getVisibleSpaces());
   updateNearestCard();
 });
@@ -370,5 +374,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+syncPrivateHomesToggle();
 loadSpaces({ showLoading: true });
 setInterval(() => loadSpaces({ showLoading: false }), 60_000);
