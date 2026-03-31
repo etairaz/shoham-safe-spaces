@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 
 import { isOpenForLocalParts, isOpenNow, openingRuleToHebrew } from './lib/openingRules.js';
-import { createSpace, listSpaces, removeSpace, updateSpace } from './lib/store.js';
+import { createSpace, listSpaces, removeSpace, setSpaceHidden, updateSpace } from './lib/store.js';
 import { CATEGORIES, validateSpacePayload } from './lib/validation.js';
 
 const app = express();
@@ -162,6 +162,7 @@ function toPublicSpace(space) {
 function toAdminSpace(space) {
   return {
     ...space,
+    hidden: Boolean(space.hidden),
     categoryLabel: CATEGORIES[space.category] || 'אחר',
     openingSummary: openingRuleToHebrew(space.openingRule),
     isOpenNow: isOpenNow(space.openingRule, new Date(), TIME_ZONE)
@@ -202,7 +203,7 @@ app.get('/api/public/spaces', async (req, res, next) => {
     }
 
     const openSpaces = spaces
-      .filter((space) => isOpenForLocalParts(space.openingRule, evaluationWeekday, evaluationMinutes))
+      .filter((space) => !space.hidden && isOpenForLocalParts(space.openingRule, evaluationWeekday, evaluationMinutes))
       .map(toPublicSpace);
 
     res.json({
@@ -260,6 +261,24 @@ app.put('/api/admin/spaces/:id', requireAdmin, async (req, res, next) => {
     }
 
     const updated = await updateSpace(req.params.id, validation.value);
+    if (!updated) {
+      return res.status(404).json({ error: 'המיקום לא נמצא' });
+    }
+
+    return res.json({ space: toAdminSpace(updated) });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+app.patch('/api/admin/spaces/:id/hidden', requireAdmin, async (req, res, next) => {
+  try {
+    const hidden = req.body?.hidden;
+    if (typeof hidden !== 'boolean') {
+      return res.status(400).json({ error: 'hidden חייב להיות ערך בוליאני' });
+    }
+
+    const updated = await setSpaceHidden(req.params.id, hidden);
     if (!updated) {
       return res.status(404).json({ error: 'המיקום לא נמצא' });
     }

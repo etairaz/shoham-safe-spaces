@@ -99,6 +99,26 @@ export async function updateSpace(id, patch) {
   return spaces[index];
 }
 
+export async function setSpaceHidden(id, hidden) {
+  const spaces = await readAll();
+  const index = spaces.findIndex((space) => space.id === id);
+  if (index === -1) return null;
+
+  const nowIso = new Date().toISOString();
+  const before = spaces[index];
+  spaces[index] = { ...before, hidden: Boolean(hidden), updatedAt: nowIso };
+
+  await writeAll(spaces);
+  await appendAuditLog({
+    timestamp: nowIso,
+    action: hidden ? 'hide' : 'show',
+    spaceId: id,
+    before,
+    after: spaces[index]
+  });
+  return spaces[index];
+}
+
 export async function removeSpace(id) {
   const spaces = await readAll();
   const index = spaces.findIndex((space) => space.id === id);
