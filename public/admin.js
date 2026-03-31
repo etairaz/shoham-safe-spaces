@@ -16,6 +16,8 @@ const weekdayInputs = [...weekdayPicker.querySelectorAll('input[type="checkbox"]
 const hoursPicker = document.getElementById('hours-picker');
 const startTimeInput = document.getElementById('start-time');
 const endTimeInput = document.getElementById('end-time');
+const perDayPicker = document.getElementById('per-day-picker');
+const perDayRows = [...perDayPicker.querySelectorAll('.per-day-row')];
 
 const AUTH_STORAGE_KEY = 'shoham-safe-spaces-admin-auth';
 
@@ -114,6 +116,16 @@ function resetForm() {
   weekdayInputs.forEach((input) => {
     input.checked = false;
   });
+  perDayRows.forEach((row) => {
+    const cb = row.querySelector('.per-day-enabled');
+    const start = row.querySelector('.per-day-start');
+    const end = row.querySelector('.per-day-end');
+    cb.checked = false;
+    start.value = '08:00';
+    end.value = '20:00';
+    start.disabled = true;
+    end.disabled = true;
+  });
   setFormError('');
   updateRuleVisibility();
 }
@@ -139,6 +151,19 @@ function setFormFromSpace(space) {
   startTimeInput.value = rule.start || '08:00';
   endTimeInput.value = rule.end || '20:00';
 
+  perDayRows.forEach((row) => {
+    const weekday = Number(row.dataset.weekday);
+    const cb = row.querySelector('.per-day-enabled');
+    const start = row.querySelector('.per-day-start');
+    const end = row.querySelector('.per-day-end');
+    const dayEntry = Array.isArray(rule.days) ? rule.days.find((d) => d.weekday === weekday) : null;
+    cb.checked = Boolean(dayEntry);
+    start.value = dayEntry?.start || '08:00';
+    end.value = dayEntry?.end || '20:00';
+    start.disabled = !dayEntry;
+    end.disabled = !dayEntry;
+  });
+
   setFormError('');
   updateRuleVisibility();
 }
@@ -150,6 +175,7 @@ function updateRuleVisibility() {
 
   weekdayPicker.classList.toggle('hidden', !needsWeekdays);
   hoursPicker.classList.toggle('hidden', !needsHours);
+  perDayPicker.classList.toggle('hidden', mode !== 'per_day_hours');
 }
 
 function collectOpeningRule() {
@@ -167,12 +193,22 @@ function collectOpeningRule() {
     rule.end = endTimeInput.value;
   }
 
+  if (mode === 'per_day_hours') {
+    rule.days = perDayRows
+      .filter((row) => row.querySelector('.per-day-enabled').checked)
+      .map((row) => ({
+        weekday: Number(row.dataset.weekday),
+        start: row.querySelector('.per-day-start').value,
+        end: row.querySelector('.per-day-end').value
+      }));
+  }
+
   return rule;
 }
 
 function renderRows() {
   if (!spacesCache.length) {
-    spacesBody.innerHTML = '<tr><td colspan="4">אין רשומות כרגע</td></tr>';
+    spacesBody.innerHTML = '<tr><td colspan="5">אין רשומות כרגע</td></tr>';
     return;
   }
 
@@ -183,6 +219,7 @@ function renderRows() {
       const safeCategoryLabel = escapeHtml(space.categoryLabel);
       const safeOpenState = escapeHtml(openState);
       const safeOpeningSummary = escapeHtml(space.openingSummary);
+      const isVisible = !space.hidden;
       return `
         <tr>
           <td>
@@ -196,6 +233,9 @@ function renderRows() {
               <button class="small-btn edit" type="button" data-action="edit" data-id="${space.id}">עריכה</button>
               <button class="small-btn delete" type="button" data-action="delete" data-id="${space.id}">מחיקה</button>
             </div>
+          </td>
+          <td class="visibility-cell">
+            <input type="checkbox" data-action="toggle-hidden" data-id="${space.id}" ${isVisible ? 'checked' : ''} title="${isVisible ? 'מוצג במפה' : 'מוסתר מהמפה'}" />
           </td>
         </tr>
       `;
@@ -308,6 +348,27 @@ reloadListBtn.addEventListener('click', async () => {
   }
 });
 
+perDayPicker.addEventListener('change', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement) || !target.classList.contains('per-day-enabled')) return;
+  const row = target.closest('.per-day-row');
+  row.querySelector('.per-day-start').disabled = !target.checked;
+  row.querySelector('.per-day-end').disabled = !target.checked;
+});
+
+perDayPicker.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLButtonElement) || !target.classList.contains('per-day-copy')) return;
+  const sourceRow = target.closest('.per-day-row');
+  const sourceStart = sourceRow.querySelector('.per-day-start').value;
+  const sourceEnd = sourceRow.querySelector('.per-day-end').value;
+  perDayRows.forEach((row) => {
+    if (!row.querySelector('.per-day-enabled').checked) return;
+    row.querySelector('.per-day-start').value = sourceStart;
+    row.querySelector('.per-day-end').value = sourceEnd;
+  });
+});
+
 spacesBody.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof HTMLElement)) return;
@@ -328,6 +389,31 @@ spacesBody.addEventListener('click', (event) => {
 
   if (action === 'delete') {
     void deleteSpace(id);
+  }
+});
+
+spacesBody.addEventListener('change', async (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  if (target.dataset.action !== 'toggle-hidden') return;
+
+  const id = target.dataset.id;
+  const hidden = !target.checked;
+
+  target.disabled = true;
+  try {
+    await adminRequest(`/api/admin/spaces/${id}/hidden`, {
+      method: 'PATCH',
+      body: JSON.stringify({ hidden })
+    });
+    const space = spacesCache.find((entry) => entry.id === id);
+    if (space) space.hidden = hidden;
+    target.title = hidden ? 'מוסתר מהמפה' : 'מוצג במפה';
+  } catch (error) {
+    target.checked = !hidden;
+    setFormError(error.message);
+  } finally {
+    target.disabled = false;
   }
 });
 

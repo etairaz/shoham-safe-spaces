@@ -91,6 +91,34 @@ export function validateSpacePayload(payload) {
     normalizedRule.end = end;
   }
 
+  if (mode === RULE_MODES.PER_DAY_HOURS) {
+    const rawDays = Array.isArray(openingRule?.days) ? openingRule.days : [];
+    const seenWeekdays = new Set();
+    const normalizedDays = [];
+
+    for (const day of rawDays) {
+      const weekday = Number(day?.weekday);
+      if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) continue;
+      if (seenWeekdays.has(weekday)) continue;
+      if (!isValidTime(day?.start)) {
+        errors.push(`שעת התחלה לא תקינה ביום ${weekday}`);
+        continue;
+      }
+      if (!isValidTime(day?.end)) {
+        errors.push(`שעת סיום לא תקינה ביום ${weekday}`);
+        continue;
+      }
+      seenWeekdays.add(weekday);
+      normalizedDays.push({ weekday, start: day.start, end: day.end });
+    }
+
+    if (!normalizedDays.length) {
+      errors.push('יש לבחור לפחות יום אחד');
+    }
+
+    normalizedRule.days = normalizedDays.sort((a, b) => a.weekday - b.weekday);
+  }
+
   return {
     ok: errors.length === 0,
     errors,
