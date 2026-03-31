@@ -1,5 +1,6 @@
 const SHOHAM_CENTER = [31.9984, 34.9458];
 const SHOHAM_ZOOM = 14;
+const ENABLE_PRIVATE_HOMES_TOGGLE = false;
 
 const categoryMeta = {
   public_building: { label: 'מבנה ציבור', emoji: '🏢' },
@@ -51,6 +52,7 @@ let previewSelection = null;
 let currentEvaluation = null;
 
 function syncPrivateHomesToggle() {
+  if (!privateHomesToggle || !ENABLE_PRIVATE_HOMES_TOGGLE) return;
   privateHomesToggle.setAttribute('aria-pressed', String(showPrivateHomes));
   privateHomesToggle.textContent = showPrivateHomes ? 'הסתר בתים\nפרטיים' : 'הצג בתים\nפרטיים';
 }
@@ -338,12 +340,16 @@ function refreshToCurrentTime() {
   void loadSpaces({ showLoading: true });
 }
 
-privateHomesToggle.addEventListener('click', () => {
-  showPrivateHomes = !showPrivateHomes;
-  syncPrivateHomesToggle();
-  renderSpaces(getVisibleSpaces());
-  updateNearestCard();
-});
+if (!ENABLE_PRIVATE_HOMES_TOGGLE) {
+  privateHomesToggle?.classList.add('hidden');
+} else {
+  privateHomesToggle?.addEventListener('click', () => {
+    showPrivateHomes = !showPrivateHomes;
+    syncPrivateHomesToggle();
+    renderSpaces(getVisibleSpaces());
+    updateNearestCard();
+  });
+}
 
 locateBtn.addEventListener('click', locateUser);
 refreshBtn.addEventListener('click', refreshToCurrentTime);
