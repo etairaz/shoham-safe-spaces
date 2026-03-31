@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Shield -->
+  <path d="M32 4 L54 12 V28 C54 42 43 54 32 60 C21 54 10 42 10 28 V12 Z" fill="#0B5FFF"></path>
+
+  <!-- House -->
+  <path d="M32 20 L44 30 V44 H36 V34 H28 V44 H20 V30 Z" fill="#FFFFFF"></path>
+</svg>

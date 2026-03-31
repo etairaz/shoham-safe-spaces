@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>מרחבים מוגנים - שוהם</title>
   <meta name="description" content="איתור מהיר של מרחבים מוגנים פתוחים עכשיו בשוהם בזמן חירום" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -23,10 +24,9 @@
       <div class="actions-row">
         <button id="locate-btn" class="primary-btn" type="button">מצא אותי</button>
         <button id="refresh-btn" class="ghost-btn" type="button">רענון</button>
-        <label class="toggle-label" for="private-homes-toggle">
-          <input type="checkbox" id="private-homes-toggle" class="toggle-checkbox" />
-          <span id="private-homes-toggle-label">הצג בתים פרטיים</span>
-        </label>
+        <button id="private-homes-toggle" class="private-homes-btn" type="button" aria-pressed="false">
+          הצג בתים פרטיים
+        </button>
       </div>
       <div class="status-row">
         <button id="update-link" class="status-link" type="button">מעודכן ל...</button>
@@ -72,10 +72,8 @@
       <p id="nearest-meta"></p>
       <a id="nearest-nav" class="primary-btn full-width" target="_blank" rel="noreferrer">נווט למקום</a>
     </section>
-    <a
-      class="contact-link"
-      href="mailto:shoham-safe@zx900.com?subject=%D7%A4%D7%A0%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94"
-    >
+    <a class="contact-link"
+      href="mailto:shoham-safe@zx900.com?subject=%D7%A4%D7%A0%D7%99%D7%94%20%D7%9E%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94">
       צור קשר
     </a>
   </main>

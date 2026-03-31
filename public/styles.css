@@ -83,6 +83,10 @@ p {
   margin-top: 10px;
 }
 
+.actions-row>button {
+  min-block-size: 42px;
+}
+
 button,
 a.primary-btn {
   font: inherit;
@@ -152,29 +156,30 @@ a.primary-btn {
   color: var(--action);
 }
 
-.toggle-row {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-}
-
-.toggle-label {
+.private-homes-btn {
+  border: 1px solid rgba(39, 79, 112, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  inline-size: 108px;
+  padding: 4px 10px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: pre-line;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  text-align: center;
   cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--muted);
-  user-select: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
 
-.toggle-checkbox {
-  margin: 0;
-  accent-color: var(--action-dark);
-  width: 15px;
-  height: 15px;
-  cursor: pointer;
+.private-homes-btn[aria-pressed="true"] {
+  background: var(--action-dark);
+  border-color: transparent;
+  color: #fff;
 }
 
 .contact-link {

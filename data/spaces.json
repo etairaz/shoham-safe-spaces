@@ -54,15 +54,15 @@
   {
     "id": "a1c29347-24af-4d40-a1b0-bf55afba49aa",
     "name": "גן החבל (הגבורה)",
-    "latitude": 32.00387969952997,
-    "longitude": 34.94382939548598,
+    "latitude": 32.004287,
+    "longitude": 34.943218,
     "category": "migunit",
-    "description": "מיגונית בחניה הגדולה",
+    "description": "בכניסה מכיוון רח׳ הירדן.\nמיגונית ע״ש איתי מרציאנו, גיבור ישראל והשוער האגדי של מכבי שוהם 2003, שעצר הרבה כדורים בשער הקבוצה בילדותו, עצר מרצחים שפלים בשערי יד מרדכי בבגרותו",
     "openingRule": {
       "mode": "always"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T17:43:46.083Z"
+    "updatedAt": "2026-03-25T08:27:03.448Z"
   },
   {
     "id": "09235fa9-f772-4241-bbdc-2a9c14850822",
@@ -158,17 +158,17 @@
   {
     "id": "3f57c51a-56b9-4f08-9e08-26d6fd2d37c0",
     "name": "בי\"ס שלהבת",
-    "latitude": 32.007548,
-    "longitude": 34.950138,
+    "latitude": 32.00763,
+    "longitude": 34.949746,
     "category": "public_building",
-    "description": "רח' תירוש, שכונת כרמים",
+    "description": "מהכניסה הראשית של שלהבת ברח' תירוש, בנין ראשון מצד שמאל. הממד בתוך הבניין, מיד בכניסה מימין (חדר אומנות). יש שילוט החל מהשער הראשי. הליכה של 30 שניות בתוך המתחם",
     "openingRule": {
       "mode": "hours",
       "start": "08:00",
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T19:06:47.320Z"
+    "updatedAt": "2026-03-31T07:26:53.641Z"
   },
   {
     "id": "2b9eacd5-6029-4e00-84c8-9ae881b23743",
@@ -206,14 +206,14 @@
     "latitude": 32.00200985179012,
     "longitude": 34.943589987717154,
     "category": "public_building",
-    "description": "רח׳ תפן, שכונת גבעולים",
+    "description": "רח׳ תפן, שכונת גבעולים. כרגע סגור לרגל שיפוצים",
     "openingRule": {
       "mode": "hours",
-      "start": "08:00",
-      "end": "22:00"
+      "start": "02:00",
+      "end": "02:01"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:44:50.023Z"
+    "updatedAt": "2026-03-31T07:30:06.075Z"
   },
   {
     "id": "6d6e2989-5976-40e5-869a-98b43f2a5957",
@@ -321,27 +321,41 @@
     "category": "public_building",
     "description": "עמק איילון 32, מרכז היישוב | קומת קרקע ליד האולם, קומה 2 בקצה המדרגות",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:24:52.419Z"
   },
   {
     "id": "89263fc5-e9d5-4250-8476-bf4303059cbb",
-    "name": "כותר הפיס",
+    "name": "כותר פיס",
     "latitude": 32.0004589,
     "longitude": 34.9473334,
     "category": "public_building",
     "description": "כרמל 6, מרכז היישוב | קומת קרקע ליד המשרדים, קמה 2 ליד הספרייה",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:25:10.514Z"
   },
   {
     "id": "90ecb2ed-5e96-40d7-81a0-eef91bb4c676",
@@ -351,12 +365,19 @@
     "category": "public_building",
     "description": "לשם 2, שכונת אלונים | מתחם מועדונית יחד",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:24:33.010Z"
   },
   {
     "id": "d91316ee-5a10-4255-8f61-6879c48303f5",
@@ -366,12 +387,19 @@
     "category": "public_building",
     "description": "לשם 4, שכונת אלונים | במתחם המשרדים",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:40:29.452Z"
+    "updatedAt": "2026-03-24T20:23:45.415Z"
   },
   {
     "id": "19d9f4ea-9ff6-4d00-a26d-cc1948a42ecb",
@@ -381,12 +409,19 @@
     "category": "public_building",
     "description": "נרקיס 4, שכונת טללים | ליד חדר 2, ליד חדר 3",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:22:39.735Z"
   },
   {
     "id": "7e0700b0-8d91-4683-9b72-0c66be8d7777",
@@ -396,12 +431,19 @@
     "category": "public_building",
     "description": "עמק איילון 47, שכונת ברושים | קומת קרקע, ליד סטודיו המחול",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:22:59.286Z"
   },
   {
     "id": "1db85276-cc74-4b85-9a2c-03cab800345f",
@@ -411,12 +453,19 @@
     "category": "public_building",
     "description": "חרמון 4, שכונת ורדים | ליד המטבח",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:22:09.661Z"
   },
   {
     "id": "ce231c1b-8a8d-49f3-836f-281d398b225f",
@@ -426,12 +475,19 @@
     "category": "public_building",
     "description": "תפן 2, שכונת ברושים | בשני אגפי המבנה",
     "openingRule": {
-      "mode": "hours",
+      "mode": "weekdays_hours",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "start": "08:00",
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T14:29:51.860Z"
+    "updatedAt": "2026-03-24T20:24:03.177Z"
   },
   {
     "id": "40c30707-5010-44a9-8e4b-e0eea5769b26",
