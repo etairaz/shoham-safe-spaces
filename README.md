@@ -16,6 +16,7 @@
 - Frontend: `HTML/CSS/Vanilla JS`
 - מפה: `Leaflet + OpenStreetMap`
 - אחסון נתונים: קובץ JSON קטן (`data/spaces.json`)
+- לוג שינויים: כל יצירה/עריכה/מחיקה נרשמת בקובץ `data/spaces.audit.log` בפורמט JSONL
 
 ## פיצ'ר פלגס (Frontend)
 
@@ -31,17 +32,19 @@
 npm install
 ```
 
-2. הגדרת משתמש מנהל (מומלץ):
+2. הגדרת פרטי מנהל (נדרש):
 
 ```bash
-export ADMIN_USER="admin"
-export ADMIN_PASSWORD="replace-with-strong-password"
+# חשבון יחיד:
+export ADMIN_CREDENTIALS="admin:replace-with-strong-password"
+# או מספר חשבונות בפורמט user:password מופרד בפסיקים:
+# export ADMIN_CREDENTIALS="admin:pass1,ops:pass2,viewer:pass3"
 ```
 
 3. הרצה:
 
 ```bash
-npm start
+ADMIN_CREDENTIALS=admin:admin123 npm start
 ```
 
 4. פתיחה בדפדפן:

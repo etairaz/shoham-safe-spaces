@@ -201,21 +201,6 @@
     "updatedAt": "2026-03-23T14:29:51.860Z"
   },
   {
-    "id": "020f40b7-6e5f-482e-9648-a0d8d64a5bb8",
-    "name": "בי\"ס קשת (אבן חן)",
-    "latitude": 32.00200985179012,
-    "longitude": 34.943589987717154,
-    "category": "public_building",
-    "description": "רח׳ תפן, שכונת גבעולים. כרגע סגור לרגל שיפוצים",
-    "openingRule": {
-      "mode": "hours",
-      "start": "02:00",
-      "end": "02:01"
-    },
-    "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-31T07:30:06.075Z"
-  },
-  {
     "id": "6d6e2989-5976-40e5-869a-98b43f2a5957",
     "name": "בי\"ס צוקים",
     "latitude": 32.000684,
@@ -385,7 +370,7 @@
     "latitude": 31.9948958,
     "longitude": 34.9449741,
     "category": "public_building",
-    "description": "לשם 4, שכונת אלונים | במתחם המשרדים",
+    "description": "לשם 4, שכונת אלונים | במתחם המשרדים\nשינוי",
     "openingRule": {
       "mode": "weekdays_hours",
       "weekdays": [
@@ -399,7 +384,7 @@
       "end": "17:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-24T20:23:45.415Z"
+    "updatedAt": "2026-03-31T09:06:59.037Z"
   },
   {
     "id": "19d9f4ea-9ff6-4d00-a26d-cc1948a42ecb",
