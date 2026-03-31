@@ -17,6 +17,12 @@
 - מפה: `Leaflet + OpenStreetMap`
 - אחסון נתונים: קובץ JSON קטן (`data/spaces.json`)
 
+## פיצ'ר פלגס (Frontend)
+
+- `public/app.js` כולל את הקבוע `ENABLE_PRIVATE_HOMES_TOGGLE`.
+- כשהערך `false` כפתור "הצג בתים פרטיים" מוסתר, והאפליקציה ממשיכה להסתיר קטגוריית `private_home` כברירת מחדל.
+- כדי להפעיל מחדש את הכפתור, יש להחליף את הערך ל-`true`.
+
 ## הרצה מקומית
 
 1. התקנת תלויות:
@@ -74,4 +80,3 @@ npm test
 - `POST /api/admin/spaces`
 - `PUT /api/admin/spaces/:id`
 - `DELETE /api/admin/spaces/:id`
-
