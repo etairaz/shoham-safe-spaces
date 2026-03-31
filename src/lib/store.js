@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 const dataPath = path.join(process.cwd(), 'data', 'spaces.json');
+const auditLogPath = path.join(process.cwd(), 'data', 'spaces.audit.log');
 
 async function ensureDataFile() {
   await fs.mkdir(path.dirname(dataPath), { recursive: true });
@@ -11,6 +12,12 @@ async function ensureDataFile() {
   } catch {
     await fs.writeFile(dataPath, '[]\n', 'utf8');
   }
+}
+
+async function appendAuditLog(entry) {
+  await fs.mkdir(path.dirname(auditLogPath), { recursive: true });
+  const line = `${JSON.stringify(entry)}\n`;
+  await fs.appendFile(auditLogPath, line, 'utf8');
 }
 
 async function readAll() {
@@ -48,15 +55,22 @@ export async function getSpaceById(id) {
 
 export async function createSpace(spaceInput) {
   const spaces = await readAll();
+  const nowIso = new Date().toISOString();
   const newSpace = {
     id: randomUUID(),
     ...spaceInput,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString()
+    createdAt: nowIso,
+    updatedAt: nowIso
   };
 
   spaces.push(newSpace);
   await writeAll(spaces);
+  await appendAuditLog({
+    timestamp: nowIso,
+    action: 'create',
+    spaceId: newSpace.id,
+    after: newSpace
+  });
   return newSpace;
 }
 
@@ -65,14 +79,23 @@ export async function updateSpace(id, patch) {
   const index = spaces.findIndex((space) => space.id === id);
   if (index === -1) return null;
 
+  const nowIso = new Date().toISOString();
+  const before = spaces[index];
   spaces[index] = {
-    ...spaces[index],
+    ...before,
     ...patch,
     id,
-    updatedAt: new Date().toISOString()
+    updatedAt: nowIso
   };
 
   await writeAll(spaces);
+  await appendAuditLog({
+    timestamp: nowIso,
+    action: 'update',
+    spaceId: id,
+    before,
+    after: spaces[index]
+  });
   return spaces[index];
 }
 
@@ -81,7 +104,14 @@ export async function removeSpace(id) {
   const index = spaces.findIndex((space) => space.id === id);
   if (index === -1) return false;
 
-  spaces.splice(index, 1);
+  const [removed] = spaces.splice(index, 1);
+  const nowIso = new Date().toISOString();
   await writeAll(spaces);
+  await appendAuditLog({
+    timestamp: nowIso,
+    action: 'delete',
+    spaceId: id,
+    before: removed
+  });
   return true;
 }

@@ -12,8 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, '..', 'public');
 
 const PORT = Number(process.env.PORT) || 3000;
-const ADMIN_USER = process.env.ADMIN_USER || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'asdfasdf234234sdf';
+const ADMIN_CREDENTIALS = process.env.ADMIN_CREDENTIALS || '';
 const TIME_ZONE = 'Asia/Jerusalem';
 const WEEKDAY_SHORT_TO_INDEX = Object.freeze({
   Sun: 0,
@@ -89,6 +88,30 @@ function unauthorized(res) {
   return res.status(401).json({ error: 'גישה למנהלים בלבד' });
 }
 
+function parseAdminCredentials() {
+  const parsedCredentials = ADMIN_CREDENTIALS.split(',')
+    .map((pair) => pair.trim())
+    .filter(Boolean)
+    .map((pair) => {
+      const separatorIndex = pair.indexOf(':');
+      if (separatorIndex <= 0) return null;
+
+      const user = pair.slice(0, separatorIndex).trim();
+      const password = pair.slice(separatorIndex + 1).trim();
+      if (!user || !password) return null;
+      return { user, password };
+    })
+    .filter(Boolean);
+
+  if (parsedCredentials.length === 0) {
+    throw new Error('ADMIN_CREDENTIALS must contain at least one user:password pair');
+  }
+
+  return parsedCredentials;
+}
+
+const ALLOWED_ADMIN_CREDENTIALS = parseAdminCredentials();
+
 function requireAdmin(req, res, next) {
   const auth = req.get('authorization');
   if (!auth || !auth.startsWith('Basic ')) {
@@ -112,7 +135,11 @@ function requireAdmin(req, res, next) {
   const user = decoded.slice(0, separatorIndex);
   const password = decoded.slice(separatorIndex + 1);
 
-  if (user !== ADMIN_USER || password !== ADMIN_PASSWORD) {
+  const hasMatch = ALLOWED_ADMIN_CREDENTIALS.some((credential) => (
+    credential.user === user && credential.password === password
+  ));
+
+  if (!hasMatch) {
     return unauthorized(res);
   }
 
