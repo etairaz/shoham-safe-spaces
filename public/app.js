@@ -30,7 +30,9 @@ let userLocation = null;
 let nearestSpaceId = null;
 let showPrivateHomes = false;
 
+const topPanel = document.getElementById('top-panel');
 const locateBtn = document.getElementById('locate-btn');
+const topPanelToggle = document.getElementById('top-panel-toggle');
 const refreshBtn = document.getElementById('refresh-btn');
 const statusLine = document.getElementById('status-line');
 const updateLink = document.getElementById('update-link');
@@ -50,6 +52,31 @@ const privateHomesToggle = document.getElementById('private-homes-toggle');
 
 let previewSelection = null;
 let currentEvaluation = null;
+let isTopPanelCollapsed = false;
+
+function syncTopPanelToggle() {
+  const label = isTopPanelCollapsed ? 'הצג את הלוח העליון' : 'הסתר את הלוח העליון';
+  topPanelToggle.setAttribute('aria-expanded', String(!isTopPanelCollapsed));
+  topPanelToggle.setAttribute('aria-label', label);
+  topPanelToggle.title = label;
+  topPanelToggle.classList.toggle('is-collapsed', isTopPanelCollapsed);
+}
+
+function invalidateMapSize() {
+  map.invalidateSize({ pan: false });
+}
+
+function setTopPanelCollapsed(nextCollapsed) {
+  if (isTopPanelCollapsed === nextCollapsed) return;
+
+  isTopPanelCollapsed = nextCollapsed;
+  topPanel.classList.toggle('is-collapsed', isTopPanelCollapsed);
+  syncTopPanelToggle();
+
+  requestAnimationFrame(() => {
+    invalidateMapSize();
+  });
+}
 
 function syncPrivateHomesToggle() {
   if (!privateHomesToggle || !ENABLE_PRIVATE_HOMES_TOGGLE) return;
@@ -297,6 +324,7 @@ function locateUser() {
         longitude: position.coords.longitude
       };
 
+      setTopPanelCollapsed(true);
       updateUserMarker();
       map.flyTo([userLocation.latitude, userLocation.longitude], 16, {
         duration: 0.8
@@ -340,6 +368,12 @@ function refreshToCurrentTime() {
   void loadSpaces({ showLoading: true });
 }
 
+topPanel.addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'max-height') {
+    invalidateMapSize();
+  }
+});
+
 if (!ENABLE_PRIVATE_HOMES_TOGGLE) {
   privateHomesToggle?.classList.add('hidden');
 } else {
@@ -350,6 +384,10 @@ if (!ENABLE_PRIVATE_HOMES_TOGGLE) {
     updateNearestCard();
   });
 }
+
+topPanelToggle.addEventListener('click', () => {
+  setTopPanelCollapsed(!isTopPanelCollapsed);
+});
 
 locateBtn.addEventListener('click', locateUser);
 refreshBtn.addEventListener('click', refreshToCurrentTime);
@@ -381,5 +419,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 syncPrivateHomesToggle();
+syncTopPanelToggle();
 loadSpaces({ showLoading: true });
 setInterval(() => loadSpaces({ showLoading: false }), 60_000);
