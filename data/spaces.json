@@ -244,7 +244,8 @@
       "end": "22:00"
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-23T19:22:08.703Z"
+    "updatedAt": "2026-04-05T17:28:23.924Z",
+    "hidden": false
   },
   {
     "id": "8f77eff4-d999-4163-b65f-1546ce9d465e",
@@ -300,17 +301,15 @@
     "category": "private_business",
     "description": "תרשיש 1, שכונת אלונים | חנייה תת קרקעית - בשעות הפתיחה של הסניף",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "start": "08:00",
-      "end": "19:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "19:00" },
+        { "weekday": 1, "start": "08:00", "end": "19:00" },
+        { "weekday": 2, "start": "08:00", "end": "19:00" },
+        { "weekday": 3, "start": "08:00", "end": "19:00" },
+        { "weekday": 4, "start": "08:00", "end": "19:00" },
+        { "weekday": 5, "start": "08:00", "end": "19:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-23T14:41:03.593Z"
@@ -323,16 +322,14 @@
     "category": "public_building",
     "description": "עמק איילון 32, מרכז היישוב | קומת קרקע ליד האולם, קומה 2 בקצה המדרגות",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:24:52.419Z"
@@ -345,16 +342,14 @@
     "category": "public_building",
     "description": "כרמל 6, מרכז היישוב | קומת קרקע ליד המשרדים, קמה 2 ליד הספרייה",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:25:10.514Z"
@@ -367,16 +362,14 @@
     "category": "public_building",
     "description": "לשם 2, שכונת אלונים | מתחם מועדונית יחד",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:24:33.010Z"
@@ -389,19 +382,17 @@
     "category": "public_building",
     "description": "לשם 4, שכונת אלונים | במתחם המשרדים",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
-    "updatedAt": "2026-03-31T17:12:12.595Z",
+    "updatedAt": "2026-04-05T17:27:41.068Z",
     "hidden": false
   },
   {
@@ -412,16 +403,14 @@
     "category": "public_building",
     "description": "נרקיס 4, שכונת טללים | ליד חדר 2, ליד חדר 3",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:22:39.735Z"
@@ -434,16 +423,14 @@
     "category": "public_building",
     "description": "עמק איילון 47, שכונת ברושים | קומת קרקע, ליד סטודיו המחול",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:22:59.286Z"
@@ -456,16 +443,14 @@
     "category": "public_building",
     "description": "חרמון 4, שכונת ורדים | ליד המטבח",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:22:09.661Z"
@@ -478,16 +463,14 @@
     "category": "public_building",
     "description": "תפן 2, שכונת ברושים | בשני אגפי המבנה",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "start": "08:00",
-      "end": "17:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "08:00", "end": "17:00" },
+        { "weekday": 1, "start": "08:00", "end": "17:00" },
+        { "weekday": 2, "start": "08:00", "end": "17:00" },
+        { "weekday": 3, "start": "08:00", "end": "17:00" },
+        { "weekday": 4, "start": "08:00", "end": "17:00" }
+      ]
     },
     "createdAt": "2026-03-23T14:29:51.860Z",
     "updatedAt": "2026-03-24T20:24:03.177Z"
@@ -500,17 +483,15 @@
     "category": "private_home",
     "description": "עדולם 14, שכונה ג\nאפשר לצלצל באינטרקום בזמן אזעקה",
     "openingRule": {
-      "mode": "weekdays_hours",
-      "weekdays": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "start": "10:00",
-      "end": "21:00"
+      "mode": "per_day_hours",
+      "days": [
+        { "weekday": 0, "start": "10:00", "end": "21:00" },
+        { "weekday": 1, "start": "10:00", "end": "21:00" },
+        { "weekday": 2, "start": "10:00", "end": "21:00" },
+        { "weekday": 3, "start": "10:00", "end": "21:00" },
+        { "weekday": 4, "start": "10:00", "end": "21:00" },
+        { "weekday": 5, "start": "10:00", "end": "21:00" }
+      ]
     },
     "createdAt": "2026-03-23T15:56:04.528Z",
     "updatedAt": "2026-03-23T15:56:04.528Z"

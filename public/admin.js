@@ -10,6 +10,7 @@ const cancelEditBtn = document.getElementById('cancel-edit');
 const reloadListBtn = document.getElementById('reload-list');
 const spacesBody = document.getElementById('spaces-body');
 
+const visibleField = document.getElementById('visible-field');
 const ruleModeSelect = document.getElementById('rule-mode');
 const weekdayPicker = document.getElementById('weekday-picker');
 const weekdayInputs = [...weekdayPicker.querySelectorAll('input[type="checkbox"]')];
@@ -109,6 +110,7 @@ function resetForm() {
   editingId = null;
   formTitle.textContent = 'הוספת מקום';
   cancelEditBtn.classList.add('hidden');
+  visibleField.classList.add('hidden');
   spaceForm.reset();
   ruleModeSelect.value = 'always';
   startTimeInput.value = '08:00';
@@ -134,12 +136,15 @@ function setFormFromSpace(space) {
   editingId = space.id;
   formTitle.textContent = `עריכת מקום: ${space.name}`;
   cancelEditBtn.classList.remove('hidden');
+  visibleField.classList.remove('hidden');
+  visibleField.style.display = 'block';
 
   spaceForm.elements.name.value = space.name;
   spaceForm.elements.category.value = space.category;
   spaceForm.elements.latitude.value = space.latitude;
   spaceForm.elements.longitude.value = space.longitude;
   spaceForm.elements.description.value = space.description;
+  spaceForm.elements.visible.checked = !space.hidden;
 
   const rule = space.openingRule || { mode: 'always' };
   ruleModeSelect.value = rule.mode;
@@ -170,8 +175,8 @@ function setFormFromSpace(space) {
 
 function updateRuleVisibility() {
   const mode = ruleModeSelect.value;
-  const needsWeekdays = mode === 'weekdays' || mode === 'weekdays_hours';
-  const needsHours = mode === 'hours' || mode === 'weekdays_hours';
+  const needsWeekdays = mode === 'weekdays';
+  const needsHours = mode === 'hours';
 
   weekdayPicker.classList.toggle('hidden', !needsWeekdays);
   hoursPicker.classList.toggle('hidden', !needsHours);
@@ -182,13 +187,13 @@ function collectOpeningRule() {
   const mode = ruleModeSelect.value;
   const rule = { mode };
 
-  if (mode === 'weekdays' || mode === 'weekdays_hours') {
+  if (mode === 'weekdays') {
     rule.weekdays = weekdayInputs
       .filter((input) => input.checked)
       .map((input) => Number(input.value));
   }
 
-  if (mode === 'hours' || mode === 'weekdays_hours') {
+  if (mode === 'hours') {
     rule.start = startTimeInput.value;
     rule.end = endTimeInput.value;
   }
@@ -208,7 +213,7 @@ function collectOpeningRule() {
 
 function renderRows() {
   if (!spacesCache.length) {
-    spacesBody.innerHTML = '<tr><td colspan="5">אין רשומות כרגע</td></tr>';
+    spacesBody.innerHTML = '<tr><td colspan="4">אין רשומות כרגע</td></tr>';
     return;
   }
 
@@ -219,7 +224,6 @@ function renderRows() {
       const safeCategoryLabel = escapeHtml(space.categoryLabel);
       const safeOpenState = escapeHtml(openState);
       const safeOpeningSummary = escapeHtml(space.openingSummary);
-      const isVisible = !space.hidden;
       return `
         <tr>
           <td>
@@ -233,9 +237,6 @@ function renderRows() {
               <button class="small-btn edit" type="button" data-action="edit" data-id="${space.id}">עריכה</button>
               <button class="small-btn delete" type="button" data-action="delete" data-id="${space.id}">מחיקה</button>
             </div>
-          </td>
-          <td class="visibility-cell">
-            <input type="checkbox" data-action="toggle-hidden" data-id="${space.id}" ${isVisible ? 'checked' : ''} title="${isVisible ? 'מוצג במפה' : 'מוסתר מהמפה'}" />
           </td>
         </tr>
       `;
@@ -283,6 +284,11 @@ async function submitSpaceForm(event) {
       await adminRequest(`/api/admin/spaces/${editingId}`, {
         method: 'PUT',
         body: JSON.stringify(payload)
+      });
+      const hidden = !spaceForm.elements.visible.checked;
+      await adminRequest(`/api/admin/spaces/${editingId}/hidden`, {
+        method: 'PATCH',
+        body: JSON.stringify({ hidden })
       });
     } else {
       await adminRequest('/api/admin/spaces', {
@@ -389,31 +395,6 @@ spacesBody.addEventListener('click', (event) => {
 
   if (action === 'delete') {
     void deleteSpace(id);
-  }
-});
-
-spacesBody.addEventListener('change', async (event) => {
-  const target = event.target;
-  if (!(target instanceof HTMLInputElement)) return;
-  if (target.dataset.action !== 'toggle-hidden') return;
-
-  const id = target.dataset.id;
-  const hidden = !target.checked;
-
-  target.disabled = true;
-  try {
-    await adminRequest(`/api/admin/spaces/${id}/hidden`, {
-      method: 'PATCH',
-      body: JSON.stringify({ hidden })
-    });
-    const space = spacesCache.find((entry) => entry.id === id);
-    if (space) space.hidden = hidden;
-    target.title = hidden ? 'מוסתר מהמפה' : 'מוצג במפה';
-  } catch (error) {
-    target.checked = !hidden;
-    setFormError(error.message);
-  } finally {
-    target.disabled = false;
   }
 });
 

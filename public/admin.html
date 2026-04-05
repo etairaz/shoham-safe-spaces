@@ -41,6 +41,12 @@
             <h2 id="form-title">הוספת מקום</h2>
             <button id="cancel-edit" class="ghost-btn hidden" type="button">ביטול עריכה</button>
           </div>
+          <div id="visible-field" class="hidden" style="display:none; margin-bottom:8px; text-align:right;">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" name="visible" form="space-form" checked />
+              <span>הצגה במפה</span>
+            </label>
+          </div>
 
           <form id="space-form" class="stack-form">
             <label>
@@ -83,8 +89,7 @@
                   <option value="always">פתוח 24/7</option>
                   <option value="weekdays">ימים קבועים</option>
                   <option value="hours">שעות קבועות בכל יום</option>
-                  <option value="weekdays_hours">ימים + שעות</option>
-                  <option value="per_day_hours">שעות לכל יום בנפרד</option>
+                  <option value="per_day_hours">ימים + שעות</option>
                 </select>
               </label>
 
@@ -181,8 +186,6 @@
                   <th>קטגוריה</th>
                   <th>פתיחה</th>
                   <th>פעולות</th>
-                  <th>הצגה</th>
-
                 </tr>
               </thead>
               <tbody id="spaces-body"></tbody>
