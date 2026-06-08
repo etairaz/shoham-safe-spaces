@@ -84,8 +84,62 @@
                   <option value="weekdays">ימים קבועים</option>
                   <option value="hours">שעות קבועות בכל יום</option>
                   <option value="weekdays_hours">ימים + שעות</option>
+                  <option value="per_day_hours">שעות לכל יום בנפרד</option>
                 </select>
               </label>
+
+              <div id="per-day-picker" class="per-day-picker hidden">
+                <div class="per-day-row" data-weekday="0">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />א׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="1">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ב׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="2">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ג׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="3">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ד׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="4">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ה׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="5">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ו׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <div class="per-day-row" data-weekday="6">
+                  <label class="per-day-label"><input type="checkbox" class="per-day-enabled" />ש׳</label>
+                  <input type="time" class="per-day-start" value="08:00" disabled />
+                  <span class="per-day-sep">–</span>
+                  <input type="time" class="per-day-end" value="20:00" disabled />
+                  <button type="button" class="per-day-copy ghost-btn">העתק</button>
+                </div>
+                <p class="per-day-hint">לחץ "העתק" כדי להעתיק את שעות אותו יום לכל הימים הפעילים</p>
+              </div>
 
               <div id="weekday-picker" class="weekday-picker hidden">
                 <label><input type="checkbox" value="0" />א׳</label>
@@ -127,6 +181,8 @@
                   <th>קטגוריה</th>
                   <th>פתיחה</th>
                   <th>פעולות</th>
+                  <th>הצגה</th>
+
                 </tr>
               </thead>
               <tbody id="spaces-body"></tbody>

@@ -2,7 +2,8 @@ export const RULE_MODES = Object.freeze({
   ALWAYS: 'always',
   WEEKDAYS: 'weekdays',
   HOURS: 'hours',
-  WEEKDAYS_HOURS: 'weekdays_hours'
+  WEEKDAYS_HOURS: 'weekdays_hours',
+  PER_DAY_HOURS: 'per_day_hours'
 });
 
 const WEEKDAY_SHORT_TO_INDEX = Object.freeze({
@@ -127,6 +128,16 @@ export function isOpenForLocalParts(rule, weekday, minutes) {
     return openAsStartDay || openAsCarryOver;
   }
 
+  if (mode === RULE_MODES.PER_DAY_HOURS) {
+    if (!Array.isArray(rule.days)) return false;
+    const dayEntry = rule.days.find((d) => d.weekday === weekday);
+    if (!dayEntry) return false;
+    const startMinutes = toMinutes(dayEntry.start);
+    const endMinutes = toMinutes(dayEntry.end);
+    if (startMinutes === null || endMinutes === null) return false;
+    return isWithinHours(minutes, startMinutes, endMinutes);
+  }
+
   return false;
 }
 
@@ -156,6 +167,15 @@ export function openingRuleToHebrew(rule) {
     return labels.length
       ? `פתוח ב-${labels.join(', ')} בין ${rule.start ?? '--:--'} ל-${rule.end ?? '--:--'}`
       : 'ימים לא הוגדרו';
+  }
+
+  if (rule.mode === RULE_MODES.PER_DAY_HOURS) {
+    if (!Array.isArray(rule.days) || !rule.days.length) return 'ימים לא הוגדרו';
+    const parts = rule.days
+      .slice()
+      .sort((a, b) => a.weekday - b.weekday)
+      .map((d) => `${WEEKDAY_LABELS_HE[d.weekday]} ${d.start ?? '--:--'}–${d.end ?? '--:--'}`);
+    return parts.join(', ');
   }
 
   return 'כלל פתיחה לא מוכר';
