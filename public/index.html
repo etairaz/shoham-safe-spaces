@@ -19,7 +19,7 @@
 
 <body>
   <main class="app-shell">
-    <header class="top-panel" aria-live="polite">
+    <header id="top-panel" class="top-panel" aria-live="polite">
       <h1>מרחבים מוגנים פתוחים עכשיו בשוהם</h1>
       <div class="actions-row">
         <button id="locate-btn" class="primary-btn" type="button">מצא אותי</button>
@@ -63,6 +63,17 @@
     </section>
 
     <section class="map-wrap">
+      <button
+        id="top-panel-toggle"
+        class="panel-toggle"
+        type="button"
+        aria-controls="top-panel"
+        aria-expanded="true"
+        aria-label="הסתר את הלוח העליון"
+        title="הסתר את הלוח העליון"
+      >
+        <span class="panel-toggle-icon" aria-hidden="true">⌃</span>
+      </button>
       <div id="map" role="application" aria-label="מפת מרחבים מוגנים"></div>
     </section>
 
