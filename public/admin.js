@@ -10,12 +10,15 @@ const cancelEditBtn = document.getElementById('cancel-edit');
 const reloadListBtn = document.getElementById('reload-list');
 const spacesBody = document.getElementById('spaces-body');
 
+const visibleField = document.getElementById('visible-field');
 const ruleModeSelect = document.getElementById('rule-mode');
 const weekdayPicker = document.getElementById('weekday-picker');
 const weekdayInputs = [...weekdayPicker.querySelectorAll('input[type="checkbox"]')];
 const hoursPicker = document.getElementById('hours-picker');
 const startTimeInput = document.getElementById('start-time');
 const endTimeInput = document.getElementById('end-time');
+const perDayPicker = document.getElementById('per-day-picker');
+const perDayRows = [...perDayPicker.querySelectorAll('.per-day-row')];
 
 const AUTH_STORAGE_KEY = 'shoham-safe-spaces-admin-auth';
 
@@ -107,12 +110,23 @@ function resetForm() {
   editingId = null;
   formTitle.textContent = 'הוספת מקום';
   cancelEditBtn.classList.add('hidden');
+  visibleField.classList.add('hidden');
   spaceForm.reset();
   ruleModeSelect.value = 'always';
   startTimeInput.value = '08:00';
   endTimeInput.value = '20:00';
   weekdayInputs.forEach((input) => {
     input.checked = false;
+  });
+  perDayRows.forEach((row) => {
+    const cb = row.querySelector('.per-day-enabled');
+    const start = row.querySelector('.per-day-start');
+    const end = row.querySelector('.per-day-end');
+    cb.checked = false;
+    start.value = '08:00';
+    end.value = '20:00';
+    start.disabled = true;
+    end.disabled = true;
   });
   setFormError('');
   updateRuleVisibility();
@@ -122,12 +136,15 @@ function setFormFromSpace(space) {
   editingId = space.id;
   formTitle.textContent = `עריכת מקום: ${space.name}`;
   cancelEditBtn.classList.remove('hidden');
+  visibleField.classList.remove('hidden');
+  visibleField.style.display = 'block';
 
   spaceForm.elements.name.value = space.name;
   spaceForm.elements.category.value = space.category;
   spaceForm.elements.latitude.value = space.latitude;
   spaceForm.elements.longitude.value = space.longitude;
   spaceForm.elements.description.value = space.description;
+  spaceForm.elements.visible.checked = !space.hidden;
 
   const rule = space.openingRule || { mode: 'always' };
   ruleModeSelect.value = rule.mode;
@@ -139,32 +156,56 @@ function setFormFromSpace(space) {
   startTimeInput.value = rule.start || '08:00';
   endTimeInput.value = rule.end || '20:00';
 
+  perDayRows.forEach((row) => {
+    const weekday = Number(row.dataset.weekday);
+    const cb = row.querySelector('.per-day-enabled');
+    const start = row.querySelector('.per-day-start');
+    const end = row.querySelector('.per-day-end');
+    const dayEntry = Array.isArray(rule.days) ? rule.days.find((d) => d.weekday === weekday) : null;
+    cb.checked = Boolean(dayEntry);
+    start.value = dayEntry?.start || '08:00';
+    end.value = dayEntry?.end || '20:00';
+    start.disabled = !dayEntry;
+    end.disabled = !dayEntry;
+  });
+
   setFormError('');
   updateRuleVisibility();
 }
 
 function updateRuleVisibility() {
   const mode = ruleModeSelect.value;
-  const needsWeekdays = mode === 'weekdays' || mode === 'weekdays_hours';
-  const needsHours = mode === 'hours' || mode === 'weekdays_hours';
+  const needsWeekdays = mode === 'weekdays';
+  const needsHours = mode === 'hours';
 
   weekdayPicker.classList.toggle('hidden', !needsWeekdays);
   hoursPicker.classList.toggle('hidden', !needsHours);
+  perDayPicker.classList.toggle('hidden', mode !== 'per_day_hours');
 }
 
 function collectOpeningRule() {
   const mode = ruleModeSelect.value;
   const rule = { mode };
 
-  if (mode === 'weekdays' || mode === 'weekdays_hours') {
+  if (mode === 'weekdays') {
     rule.weekdays = weekdayInputs
       .filter((input) => input.checked)
       .map((input) => Number(input.value));
   }
 
-  if (mode === 'hours' || mode === 'weekdays_hours') {
+  if (mode === 'hours') {
     rule.start = startTimeInput.value;
     rule.end = endTimeInput.value;
+  }
+
+  if (mode === 'per_day_hours') {
+    rule.days = perDayRows
+      .filter((row) => row.querySelector('.per-day-enabled').checked)
+      .map((row) => ({
+        weekday: Number(row.dataset.weekday),
+        start: row.querySelector('.per-day-start').value,
+        end: row.querySelector('.per-day-end').value
+      }));
   }
 
   return rule;
@@ -244,6 +285,11 @@ async function submitSpaceForm(event) {
         method: 'PUT',
         body: JSON.stringify(payload)
       });
+      const hidden = !spaceForm.elements.visible.checked;
+      await adminRequest(`/api/admin/spaces/${editingId}/hidden`, {
+        method: 'PATCH',
+        body: JSON.stringify({ hidden })
+      });
     } else {
       await adminRequest('/api/admin/spaces', {
         method: 'POST',
@@ -306,6 +352,27 @@ reloadListBtn.addEventListener('click', async () => {
   } catch (error) {
     setFormError(error.message);
   }
+});
+
+perDayPicker.addEventListener('change', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement) || !target.classList.contains('per-day-enabled')) return;
+  const row = target.closest('.per-day-row');
+  row.querySelector('.per-day-start').disabled = !target.checked;
+  row.querySelector('.per-day-end').disabled = !target.checked;
+});
+
+perDayPicker.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLButtonElement) || !target.classList.contains('per-day-copy')) return;
+  const sourceRow = target.closest('.per-day-row');
+  const sourceStart = sourceRow.querySelector('.per-day-start').value;
+  const sourceEnd = sourceRow.querySelector('.per-day-end').value;
+  perDayRows.forEach((row) => {
+    if (!row.querySelector('.per-day-enabled').checked) return;
+    row.querySelector('.per-day-start').value = sourceStart;
+    row.querySelector('.per-day-end').value = sourceEnd;
+  });
 });
 
 spacesBody.addEventListener('click', (event) => {
